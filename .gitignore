@@ -11,8 +11,7 @@ __pycache__/
 # results: only the stage reports are tracked
 results/**
 !results/**/
-!results/**/REPORT.md
-!results/**/PLAN.md
+!results/**/*.md
 # figures: only the plotting scripts are tracked
 figures/**
 !figures/*.py
@@ -20,4 +19,7 @@ figures/**
 # third-party code (pinned commit recorded in reports) and environments
 third_party/
 envs/
-fsvae_runs/
+fsvae_runs/*
+!fsvae_runs/stubs/
+!fsvae_runs/prepare_data.py
+!fsvae_runs/env_freeze_fsvae_official.txt
