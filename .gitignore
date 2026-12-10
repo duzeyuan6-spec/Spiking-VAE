@@ -1,0 +1,17 @@
+# checkpoints, caches, large outputs — not tracked
+ckpt/
+cache/
+logs/
+*.pt
+*.npz
+*.npy
+*.png
+__pycache__/
+*.pyc
+# results: only the stage reports are tracked
+results/**
+!results/**/
+!results/**/REPORT.md
+# figures: only the plotting scripts are tracked
+figures/**
+!figures/*.py
