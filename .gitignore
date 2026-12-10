@@ -12,6 +12,12 @@ __pycache__/
 results/**
 !results/**/
 !results/**/REPORT.md
+!results/**/PLAN.md
 # figures: only the plotting scripts are tracked
 figures/**
 !figures/*.py
+
+# third-party code (pinned commit recorded in reports) and environments
+third_party/
+envs/
+fsvae_runs/
