@@ -201,7 +201,8 @@ baseline 跨种子的变异系数（CV）：
 **环境与种子：**
 - 环境：`source ~/exp_paper/env.sh`。
 - 种子沿用 PROTOCOL §1，训练种子 = 0/1/2。
-- `~/exp_paper` 不是 git 仓库，所以没有 commit 号，用上面的 sha256 代替。
+- git：本步结束时的提交为 `c4e6d932c95bec5d711e15eabd826f3d5425640b`（2026-12-10，`~/exp_paper` 在本步结束后才建库，所以第 0、1 步的代码和报告都在这一个提交里）。checkpoint、缓存、日志和图片不入库，见 `.gitignore`。
+- 注意：该提交中的 PROTOCOL.md 已含第 8 节（预登记的 LTT 补充分析）；第 0、1 步 metrics.json 记录的 PROTOCOL sha256（`4e576e02…`）对应加第 8 节之前的版本，第 1–7 节内容完全相同。
 
 ## 6. 下一步
 

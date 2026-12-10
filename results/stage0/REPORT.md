@@ -137,3 +137,7 @@ $PY compare_stage0.py
 - **环境：** Python 3.10.12，torch 2.5.1+cu124，numpy 2.2.6，scipy 1.15.3，pandas 2.3.3，matplotlib 3.10.9；RTX A6000（1、2 号卡）。没有新装任何包。
 - **没有 git 仓库：** 每次运行都把脚本、适配层、PROTOCOL.md 和 checkpoint 的 sha256，以及完整命令写进 `metrics.json` 的 `meta`，以此代替 git commit。
 - **checkpoint：** 只读使用，sha256 为 77c28bde…f03c 和 5c2d1570…fc64。
+
+## 附：git
+
+第 0 步的代码在提交 `c4e6d932c95bec5d711e15eabd826f3d5425640b` 中（2026-12-10 建库，与第 1 步一起提交）。
