@@ -15,13 +15,15 @@ torch.set_num_threads(8)
 R = "/mnt/ssd2/dzy/exp_paper/results"; O = f"{R}/stage2/ltt_fixed"; os.makedirs(O, exist_ok=True)
 MODELS = [(f"{R}/stage1/{d}_{w}_s{s}", d, w, s, "own") for d in ("mnist", "fmnist") for w in ("final", "linear", "mix") for s in (0, 1, 2)] + \
          [(f"{R}/stage2/fsvae_{d}_s{s}", d, "official", s, "official") for d in ("mnist", "fmnist") for s in (0, 1, 2)]
+if "--stage3" in sys.argv:   # stage 3 option A: only the official pretrained CelebA model, separate output dir
+    MODELS = [(f"{R}/stage3/fsvae_celeba_demo", "celeba", "official", -1, "official")]; O = O.replace("/stage2/", "/stage3/"); os.makedirs(O, exist_ok=True)
 C_REL = [0.0025, 0.0075, 0.025, 0.05, 0.125, 0.25, 0.5]
 NSPLIT, NCAL, SPLIT_SEED = 200, 5000, 20261209
 GRID_POS = np.r_[-1.0, np.logspace(-12, 4, 2000), 1e30]
 GRID_RAW = np.r_[-1e30, np.linspace(-60, 10, 3500), 1e30]
 DELTA = 0.1
 t0 = time.time(); log = lambda *s: print(f"[{time.time() - t0:6.0f}s]", *s, flush=True)
-REF = pd.read_csv(f"{R}/stage2/ltt/ltt_all.csv")
+REF = pd.read_csv(O.replace("ltt_fixed", "ltt") + "/ltt_all.csv")
 
 
 def excess(Rp):

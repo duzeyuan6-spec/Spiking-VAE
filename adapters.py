@@ -20,7 +20,23 @@ TRD = os.environ.get("TRD", "/mnt/ssd2/dzy/exp_tradeoff")
 _PREPROC = {"mode": "pad"}
 
 
+CELEBA_ROOT = "/mnt/ssd2/dzy/exp_paper/fsvae_runs/data"   # downloaded 2026-12-11 (user-approved), md5-checked
+
+
+class _CelebAImages(torch.utils.data.Dataset):
+    """CelebA split as (image, 0); .targets = zeros (analyze_model stores a label column; CelebA has no class label)."""
+    def __init__(self, train):
+        tf = Tr.Compose([Tr.CenterCrop(148), Tr.Resize((64, 64)), Tr.ToTensor()])   # official load_celebA minus RandomHorizontalFlip
+        self.ds = torchvision.datasets.CelebA(CELEBA_ROOT, split="train" if train else "test", target_type="identity",
+                                              transform=tf, download=False)
+        self.targets = [0] * len(self.ds)
+    def __len__(self): return len(self.ds)
+    def __getitem__(self, i): return self.ds[i][0], 0
+
+
 def get_dataset(name, train):
+    if name == "celeba":                                        # stage 3 (official FSVAE_large, 64x64); no random flip for analysis
+        return _CelebAImages(train)
     if _PREPROC["mode"] == "pad":
         tf = Tr.Compose([Tr.Pad(2), Tr.ToTensor()])             # 28x28 -> 32x32, pixels in [0,1]
     else:                                                       # official FSVAE: Resize((32,32)) (PIL bilinear), pixels in [0,1]

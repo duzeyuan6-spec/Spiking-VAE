@@ -23,3 +23,9 @@ fsvae_runs/*
 !fsvae_runs/stubs/
 !fsvae_runs/prepare_data.py
 !fsvae_runs/env_freeze_fsvae_official.txt
+!fsvae_runs/download_celeba.py
+!fsvae_runs/download_celeba_zip.py
+!fsvae_runs/retry_celeba.sh
+!fsvae_runs/fsvae_celeba_demo/
+fsvae_runs/fsvae_celeba_demo/*
+!fsvae_runs/fsvae_celeba_demo/run_meta.json

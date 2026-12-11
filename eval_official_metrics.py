@@ -13,6 +13,8 @@ REPO = "/mnt/ssd2/dzy/exp_paper/third_party/FullySpikingVAE"
 ROOT = "/mnt/ssd2/dzy/exp_paper"
 ap = argparse.ArgumentParser(); ap.add_argument("--run_dir", required=True); ap.add_argument("--seed", type=int, required=True)
 ap.add_argument("--ckpt", default="checkpoint.pth")
+ap.add_argument("--is_bs", type=int, default=256); ap.add_argument("--is_times", type=int, default=10)   # defaults = main_fsvae last epoch
+ap.add_argument("--tag", default="")
 a = ap.parse_args()
 run = os.path.abspath(a.run_dir); meta = json.load(open(os.path.join(run, "run_meta.json")))
 name = meta["argv_main"][0]; cfg = meta["argv_main"][meta["argv_main"].index("-config") + 1]
@@ -32,15 +34,15 @@ net = (fsvae.FSVAE() if nc["model"] == "FSVAE" else fsvae.FSVAELarge()).to(dev)
 ck = os.path.join(run, "checkpoint", name, a.ckpt)
 net.load_state_dict(torch.load(ck)); net.eval()
 ds = {"MNIST": "mnist", "FashionMNIST": "fashion", "CelebA": "celeba", "CIFAR10": "cifar10"}[nc["dataset"]]
-out = dict(run=name, ckpt=ck, ckpt_sha256=hashlib.sha256(open(ck, "rb").read()).hexdigest(), seed=a.seed,
+out = dict(is_bs=a.is_bs, is_times=a.is_times, run=name, ckpt=ck, ckpt_sha256=hashlib.sha256(open(ck, "rb").read()).hexdigest(), seed=a.seed,
            torch=torch.__version__, tf32_note="torch 1.7.1 default (TF32 matmul on Ampere), same as training",
            script_sha256=hashlib.sha256(open(SELF, "rb").read()).hexdigest(), start=time.strftime("%F %T"))
 t0 = time.time()
 with torch.no_grad():
-    out["IS_mean"], out["IS_std"] = map(float, m_is.get_inception_score(net, device=dev, batch_size=256, batch_times=10))
+    out["IS_mean"], out["IS_std"] = map(float, m_is.get_inception_score(net, device=dev, batch_size=a.is_bs, batch_times=a.is_times))
     print("IS", out["IS_mean"], out["IS_std"], flush=True)
     out["AE_FD"] = float(m_ae.get_autoencoder_frechet_distance(net, ds, dev, 5000)); print("AE-FD", out["AE_FD"], flush=True)
     out["FID"] = float(m_fid.get_clean_fid_score(net, nc["dataset"], dev, 5000)); print("FID", out["FID"], flush=True)
 out["seconds"] = round(time.time() - t0, 1)
-json.dump(out, open(os.path.join(run, "metrics_posthoc.json"), "w"), indent=1)
+json.dump(out, open(os.path.join(run, f"metrics_posthoc{a.tag}.json"), "w"), indent=1)
 print(json.dumps(out, indent=1))

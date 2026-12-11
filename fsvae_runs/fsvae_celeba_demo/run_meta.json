@@ -1,0 +1,8 @@
+{
+ "note": "NOT trained here: official pretrained CelebA demo checkpoint shipped in the repo (demo_checkpoint/fsvae_celeba_demo.pth, added in repo commit 940672f), reused read-only via symlink. Training seed unknown. Config = NetworkConfigs/CelebA.yaml (demo.py uses the same model settings).",
+ "argv_main": ["fsvae_celeba_demo", "-config", "NetworkConfigs/CelebA.yaml", "-device", "0"],
+ "seed": null,
+ "repo_commit": "ffadb3d4bf4fe02927acb241ac11e6ad693c22dc",
+ "ckpt_sha256": "8c60079232462bb44a0d43c27c660dfab13a93a7e3ad8510638f110680984406",
+ "created": "2026-12-11 14:44:15"
+}
