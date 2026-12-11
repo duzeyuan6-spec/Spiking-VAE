@@ -94,7 +94,7 @@ python3 watch_stage2.py                  # 进度条
 ```
 - 环境：训练用 envs/fsvae_official（Python 3.8.20，torch 1.7.1+cu110，冻结列表在 fsvae_runs/env_freeze_fsvae_official.txt）；分析用 $PY（torch 2.5.1）。
 - 种子：训练 0/1/2；补算指标 12345；划分 rng 20261209（与第 1 步相同）。
-- PROTOCOL.md 的 sha256 是 15b2803f…（含 §8），记录在 ltt/meta.json。
+- PROTOCOL.md（含 §8）的 sha256 是 48f54a74…，记录在 ltt/meta.json。（报告初稿误写成 15b2803f…，已更正。）
 
 ## 7. Git
 本阶段的提交：`2fd27f9`（分析、LTT、图和报告）；在此之前：`7104576`（复现判定和 FMNIST 指标补算）、`259721f`（训练启动脚本）、`cc3a1cd`（环境和适配层）。本行在提交后补写，并单独再提交一次。
