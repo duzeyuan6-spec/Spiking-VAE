@@ -68,3 +68,34 @@ MNIST 那一行与第 2 步使用的数值逐项一致，说明这次提取是�
 cd ~/exp_paper
 for c in CelebA CIFAR10; do CUDA_VISIBLE_DEVICES=1 PYTHONPATH= envs/fsvae_official/bin/python speedtest_stage3.py --cfg $c --iters 30; done
 ```
+
+## 7. 方案 A 的预登记（2026-12-11，用户已同意方案 A；登记时图像还没下载，没有看过任何 CelebA 结果）
+**模型：** 官方预训练的 `demo_checkpoint/fsvae_celeba_demo.pth`，配置用 NetworkConfigs/CelebA.yaml（FSVAE_large，T=16，latent 128，k=20）。只读复用：运行目录 `fsvae_runs/fsvae_celeba_demo/` 下用软链接指向它。
+
+**复现判定**（沿用第 2 步的规则，以论文 Table 1 CelebA 一行为参照）：
+
+| 指标 | 论文 | 判定范围 |
+|---|---|---|
+| 测试重建（[-1,1] 尺度，官方 test() 的口径） | 0.051 | ±10% → 0.0459–0.0561 |
+| IS | 3.697 | ±5% → 3.512–3.882 |
+| FID（clean-fid，celeba_valid 参照统计） | 101.6 | ±15% → 86.4–116.8 |
+| AE-FD | 112.9 | ±20% → 90.3–135.5 |
+
+- **成功**：重建和 IS 都在范围内，并且 FID、AE-FD 中至少一个在范围内。
+- **部分成功**：只有重建在范围内。
+- **失败**：重建不在范围内。失败时停下来报告，不继续做分析。
+
+说明：这个模型是作者自己训练的，所以这里检查的是"我们的数据、预处理和评估流程"，而不是训练能否复现。
+
+**计算口径：**
+- 重建：用官方 `load_celebA` 的 test loader（含官方的 RandomHorizontalFlip，种子 12345）。与官方 test() 相同，在 [-1,1] 尺度上按 batch 平均 MSE，test split 共 19,962 张。
+- IS 的主口径：main_fsvae 最后一轮的设置（batch 256 × 10），与第 2 步相同。另外报告 demo.py 的设置（batch 64 × 40）。
+- FID 和 AE-FD 各生成 5000 张。种子 12345。用 `eval_official_metrics.py`（只改了 map_location）和新脚本 `eval_official_recon.py`。
+
+**P1–P4 分析：**
+- 用 `analyze_model.py --kind fsvae --dataset celeba`，同一份 PROTOCOL。
+- eval 集 = test split 前 10000 张；train 集 = train split 的第 2000–12000 张；aux = train split 的第 0–2000 张。
+- 预处理：CenterCrop(148) → Resize(64) → [0,1]，**不做**随机翻转（写进 PROTOCOL §7 的备注）。
+- §7 的三项检查（与官方逐位等价、截断等价、噪声前缀一致）都要通过才能继续。
+- 然后用同样的脚本做 §8 LTT、§10 固定步数对照和 §9 (a)–(c)。§9 的 H2 需要 24 个模型的横截面，所以这里只把这个模型的点画进图里，不重新检验 H2。
+- 结论只对这 1 个模型（1 个训练种子，种子未知）成立。
