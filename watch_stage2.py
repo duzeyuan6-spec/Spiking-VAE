@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Stage 2 progress (official FSVAE): python3 ~/exp_paper/watch_stage2.py   (refresh 10 s, Ctrl-C to quit; --once = print once)
-Shows (1) training of the 6 runs, (2) post-hoc IS/AE-FD/FID (eval_official_metrics.py, logs/posthoc_metrics_*.log).
+Shows (1) training of the 6 runs, (2) post-hoc IS/AE-FD/FID (eval_official_metrics.py, logs/posthoc_metrics_*.log),
+(3) analyze_model.py --kind fsvae (run_stage2_eval.sh, logs/eval_fsvae_*.log).
 Training counts as finished when the official log has 'Test [149]' (checkpoint.pth is saved right after the test pass,
 before any metric); a traceback after that is a metric failure, not a training failure."""
 import os, re, sys, time, json
@@ -46,6 +47,24 @@ def post_line(n, g, note):
     sub = int(m[-1][0]) / max(1, int(m[-1][1])) if m and len(done) else 0
     f = (len(done) + sub) / 3
     return f, f"{n:16s} GPU{g} {bar(f, 20)}  正在算 {stage} {note}"
+EVAL = [("fsvae_mnist_s0", 1), ("fsvae_fmnist_s0", 1), ("fsvae_mnist_s1", 2), ("fsvae_fmnist_s1", 2), ("fsvae_mnist_s2", 3), ("fsvae_fmnist_s2", 3)]
+STEPS = [("checks ok", "检查通过"), ("forward eval", "前向 eval"), ("forward train", "前向 train"), ("forward aux", "前向 aux"),
+         ("cv", "CV 1/4"), ("cv", "CV 2/4"), ("cv", "CV 3/4"), ("cv", "CV 4/4"), ("learned done", "学习分数"), ("crc done", "CRC"), ("done", "完成")]
+SW = [2, 95, 23, 5, 29, 31, 27, 32, 15, 1, 2]   # stage-1 step durations (s), used as weights
+def eval_line(n, g):
+    p = f"{D}/logs/eval_{n}.log"
+    if not os.path.exists(p): return 0, 0, f"{n:16s} GPU{g} {bar(0)}  排队中（同卡前一个模型完成后开始）"
+    txt = open(p, errors="replace").read()
+    if "Traceback" in txt: return 0, 0, f"{n:16s} GPU{g} {bar(0)}  出错! 见 logs/eval_{n}.log"
+    k = 0; sec = 0
+    for l in txt.splitlines():
+        m = re.match(r"\[\s*(\d+)s\] (.*)", l)
+        if m and k < len(STEPS) and m.group(2).startswith(STEPS[k][0]): sec = int(m.group(1)); k += 1
+    f = sum(SW[:k]) / sum(SW); el = time.time() - os.path.getctime(p)
+    if k == len(STEPS):
+        r = re.search(r"\] done (\{.*\})", txt); return 1, 1, f"{n:16s} GPU{g} {bar(1)}  完成 ({sec}s)  节省%: {r.group(1) if r else ''}"
+    eta = f" 剩余约 {fmt(el / f * (1 - f))}" if f > 0.05 else ""
+    return f, 0, f"{n:16s} GPU{g} {bar(f)}  {STEPS[k - 1][1] if k else '启动/检查中'}  已用 {fmt(el)}{eta}"
 while True:
     out = ["\x1b[H\x1b[J第 2 步：官方 FSVAE   " + time.strftime("%m-%d %H:%M:%S"), "", "① 训练（6 个模型 × 150 轮）"]
     tot = 0
@@ -58,6 +77,11 @@ while True:
         f, s = post_line(n, g, note); tp += f; out.append("  " + s)
     out += [f"  补算总进度 {bar(tp / len(POST), 40)}",
             "  （mnist_s0 训练日志第150轮: IS 5.898  AE-FD 45.38  FID 97.86；论文 FMNIST: IS 4.551  AE-FD 15.75  FID 90.12）"]
+    out += ["", "③ 分析 analyze_model.py --kind fsvae（同一 PROTOCOL；每卡 2 个模型依次跑）"]
+    te = 0; nd = 0
+    for n, g in EVAL:
+        f, d, s2 = eval_line(n, g); te += f; nd += d; out.append("  " + s2)
+    out += [f"  分析总进度 {nd}/6 完成 {bar(te / len(EVAL), 40)}"]
     print("\n".join(out), flush=True)
     if "--once" in sys.argv: break
     time.sleep(10)
