@@ -1,0 +1,15 @@
+{
+ "run": "fsvae_fmnist_s1",
+ "ckpt": "/mnt/ssd2/dzy/exp_paper/fsvae_runs/fsvae_fmnist_s1/checkpoint/fsvae_fmnist_s1/checkpoint.pth",
+ "ckpt_sha256": "13b539cc59ceb6ee2e45e65a238708355c3fdaa749994cd6b60c02d20847ef53",
+ "seed": 12345,
+ "torch": "1.7.1+cu110",
+ "tf32_note": "torch 1.7.1 default (TF32 matmul on Ampere), same as training",
+ "script_sha256": "2005df5d5d5997a16d569b742e72e09da89fce6186c3c3f5d44e75bb35dea2d9",
+ "start": "2026-12-11 13:18:26",
+ "IS_mean": 4.811419586231167,
+ "IS_std": 0.24433054396371368,
+ "AE_FD": 16.18624231157446,
+ "FID": 94.55922085979734,
+ "seconds": 368.1
+}

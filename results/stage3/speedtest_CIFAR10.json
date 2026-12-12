@@ -1,0 +1,14 @@
+{
+ "cfg": "CIFAR10",
+ "model": "FSVAE",
+ "batch": 250,
+ "input": "3x32x32",
+ "T": 16,
+ "n_params": 4054755,
+ "sec_per_iter_median": 0.7599414587020874,
+ "sec_per_iter_mean": 0.7614633480707804,
+ "peak_mem_GB": 9.520923136,
+ "gpu": "NVIDIA RTX A6000",
+ "torch": "1.7.1+cu110",
+ "cuda_visible": "1"
+}

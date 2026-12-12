@@ -1,0 +1,7 @@
+{
+ "script_sha256": "89ce8005f4b841411fd744d3fd1a4aa641525d742f32f007ee58af5cd6b72c1b",
+ "cmd": "ltt_fixed.py",
+ "delta": 0.1,
+ "protocol_sha256": "206904b696d8626de103120f3044fc79a30abc9121203dc3dbeb0000baffe4ed",
+ "finished": "2026-12-11 14:22:29"
+}

@@ -1,0 +1,20 @@
+{
+ "cmd": "run_official_fsvae.py --run_dir fsvae_runs/fsvae_mnist_s1 --seed 1 --metrics last -- fsvae_mnist_s1 -config NetworkConfigs/MNIST.yaml -device 0",
+ "seed": 1,
+ "metrics": "last",
+ "epochs_override": null,
+ "argv_main": [
+  "fsvae_mnist_s1",
+  "-config",
+  "NetworkConfigs/MNIST.yaml",
+  "-device",
+  "0"
+ ],
+ "repo_commit": "ffadb3d4bf4fe02927acb241ac11e6ad693c22dc",
+ "torch": "1.7.1+cu110",
+ "numpy": "1.23.5",
+ "python": "3.8.20",
+ "cuda_visible": "2",
+ "wrapper_sha256": "9dc984b0a4981883c58ad580200ea81e6b93735b6df9d41e1641abd9709400a2",
+ "start": "2026-12-10 13:06:14"
+}

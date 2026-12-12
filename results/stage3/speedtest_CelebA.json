@@ -1,0 +1,16 @@
+{
+ "cfg": "CelebA",
+ "model": "FSVAE_large",
+ "batch": 250,
+ "input": "3x64x64",
+ "T": 16,
+ "n_params": 6681571,
+ "sec_per_iter_median": 2.4428097009658813,
+ "sec_per_iter_mean": 2.4421584765116373,
+ "peak_mem_GB": 35.72201728,
+ "gpu": "NVIDIA RTX A6000",
+ "torch": "1.7.1+cu110",
+ "cuda_visible": "1",
+ "demo_ckpt_load": "<All keys matched successfully>",
+ "demo_eval_fwd_sec_per_batch250": 0.4948769410451253
+}

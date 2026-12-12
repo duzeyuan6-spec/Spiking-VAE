@@ -1,0 +1,202 @@
+{
+ "H1": {
+  "verdict": "不支持",
+  "S_t1to4": [
+   {
+    "family": "official",
+    "dataset": "fmnist",
+    "variant": "official",
+    "energy": 0.0884,
+    "log": 0.1147,
+    "log_cmed": 0.1147,
+    "raw": 0.1342
+   },
+   {
+    "family": "official",
+    "dataset": "mnist",
+    "variant": "official",
+    "energy": 0.086,
+    "log": 0.3033,
+    "log_cmed": 0.3026,
+    "raw": 0.2872
+   },
+   {
+    "family": "own",
+    "dataset": "fmnist",
+    "variant": "final",
+    "energy": 0.3277,
+    "log": 0.6374,
+    "log_cmed": 0.6385,
+    "raw": 0.6849
+   },
+   {
+    "family": "own",
+    "dataset": "fmnist",
+    "variant": "linear",
+    "energy": 0.5144,
+    "log": 0.7034,
+    "log_cmed": 0.7044,
+    "raw": 0.7563
+   },
+   {
+    "family": "own",
+    "dataset": "fmnist",
+    "variant": "mix",
+    "energy": 0.554,
+    "log": 0.6896,
+    "log_cmed": 0.6907,
+    "raw": 0.7469
+   },
+   {
+    "family": "own",
+    "dataset": "mnist",
+    "variant": "final",
+    "energy": 0.6343,
+    "log": 0.7625,
+    "log_cmed": 0.7645,
+    "raw": 0.7713
+   },
+   {
+    "family": "own",
+    "dataset": "mnist",
+    "variant": "linear",
+    "energy": 0.7211,
+    "log": 0.6808,
+    "log_cmed": 0.6905,
+    "raw": 0.7344
+   },
+   {
+    "family": "own",
+    "dataset": "mnist",
+    "variant": "mix",
+    "energy": 0.7239,
+    "log": 0.6682,
+    "log_cmed": 0.6808,
+    "raw": 0.7368
+   }
+  ]
+ },
+ "H2": {
+  "verdict": "支持",
+  "tests": {
+   "x_wshare_D|y_frac_of_oracle|all24": {
+    "rho": -0.6713043478260868,
+    "n": 24,
+    "n_clusters": 8,
+    "fisher_ci": [
+     -0.845689518590321,
+     -0.36739358569691877
+    ],
+    "cluster_boot_ci": [
+     -0.8590809628008752,
+     -0.0863159534851316
+    ],
+    "n_boot_valid": 10000
+   },
+   "x_wshare_D|y_frac_of_oracle|own18": {
+    "rho": -0.26109391124871,
+    "n": 18,
+    "n_clusters": 6,
+    "fisher_ci": [
+     -0.6488742444072112,
+     0.23435048509979292
+    ],
+    "cluster_boot_ci": [
+     -0.721174004192872,
+     0.26624737945492666
+    ],
+    "n_boot_valid": 10000
+   },
+   "x_wshare_D|y_maxratio|all24": {
+    "rho": -0.34347826086956523,
+    "n": 24,
+    "n_clusters": 8,
+    "fisher_ci": [
+     -0.655987721355784,
+     0.06956380860775022
+    ],
+    "cluster_boot_ci": [
+     -0.8589083743948592,
+     0.3768052516411378
+    ],
+    "n_boot_valid": 10000
+   },
+   "x_wshare_D|y_maxratio|own18": {
+    "rho": -0.3663570691434469,
+    "n": 18,
+    "n_clusters": 6,
+    "fisher_ci": [
+     -0.7115313736056454,
+     0.1212612664832768
+    ],
+    "cluster_boot_ci": [
+     -0.869158878504673,
+     0.5000000000000001
+    ],
+    "n_boot_valid": 10000
+   },
+   "x_uniform_D|y_frac_of_oracle|all24": {
+    "rho": -0.6530434782608695,
+    "n": 24,
+    "n_clusters": 8,
+    "fisher_ci": [
+     -0.8361670219606692,
+     -0.3389271072991182
+    ],
+    "cluster_boot_ci": [
+     -0.8482999128160418,
+     -0.06257315840648069
+    ],
+    "n_boot_valid": 10000
+   },
+   "x_uniform_D|y_frac_of_oracle|own18": {
+    "rho": -0.20949432404540763,
+    "n": 18,
+    "n_clusters": 6,
+    "fisher_ci": [
+     -0.6161109912105095,
+     0.2852863534023924
+    ],
+    "cluster_boot_ci": [
+     -0.6822429906542057,
+     0.2833333333333334
+    ],
+    "n_boot_valid": 10000
+   },
+   "x_uniform_D|y_maxratio|all24": {
+    "rho": -0.3391304347826086,
+    "n": 24,
+    "n_clusters": 8,
+    "fisher_ci": [
+     -0.6531752183028747,
+     0.07445936841415439
+    ],
+    "cluster_boot_ci": [
+     -0.8161925601750547,
+     0.3688345700567438
+    ],
+    "n_boot_valid": 10000
+   },
+   "x_uniform_D|y_maxratio|own18": {
+    "rho": -0.3312693498452013,
+    "n": 18,
+    "n_clusters": 6,
+    "fisher_ci": [
+     -0.691238291977177,
+     0.16041869743915999
+    ],
+    "cluster_boot_ci": [
+     -0.7500000000000001,
+     0.38364779874213834
+    ],
+    "n_boot_valid": 10000
+   }
+  }
+ },
+ "meta": {
+  "script_sha256": "ee28e57ab81a0f541f2c887aeca2021720ce5a4c3bafef438483ade8d1434408",
+  "protocol_sha256": "206904b696d8626de103120f3044fc79a30abc9121203dc3dbeb0000baffe4ed",
+  "cmd": "explain_p2.py",
+  "finished": "2026-12-11 14:17:25"
+ }
+}

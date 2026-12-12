@@ -1,0 +1,12 @@
+{
+ "run": "fsvae_mnist_s0",
+ "ckpt": "/mnt/ssd2/dzy/exp_paper/fsvae_runs/fsvae_mnist_s0/checkpoint/fsvae_mnist_s0/checkpoint.pth",
+ "ckpt_sha256": "e8cae9f6653294338c328c45d3847f30b6948296b92caad2bac56323b60cd8fa",
+ "seed": 12345,
+ "n_images": 10000,
+ "n_batches": 40,
+ "recon_batch_mean": 0.029691693373024464,
+ "seconds": 8.6,
+ "torch": "1.7.1+cu110",
+ "script_sha256": "3e2328034784547e11e19647c37d2d51569b2f667214c740d9a1160ce10faeea"
+}

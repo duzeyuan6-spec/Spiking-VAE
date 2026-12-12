@@ -29,3 +29,13 @@ fsvae_runs/*
 !fsvae_runs/fsvae_celeba_demo/
 fsvae_runs/fsvae_celeba_demo/*
 !fsvae_runs/fsvae_celeba_demo/run_meta.json
+
+# --- for GitHub upload (2026-12-12): also track small result tables and figures (caches *.npz/*.npy, ckpt, logs, data stay untracked)
+!results/**/*.csv
+!results/**/*.json
+!figures/*.png
+!figures/data/
+!figures/data/**
+!fsvae_runs/fsvae_*/
+fsvae_runs/fsvae_*/*
+!fsvae_runs/fsvae_*/*.json

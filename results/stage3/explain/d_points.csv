@@ -1,0 +1,2 @@
+family,dataset,variant,seed,model,cluster,x_wshare_D,x_uniform_D,y_frac_of_oracle,y_maxratio,n_alpha_x,n_alpha_y
+official,celeba,official,-1,fsvae_celeba_demo,official_celeba_official,0.5461825017162131,0.5057824586418589,35.69777213856449,0.2958012715027851,7,7

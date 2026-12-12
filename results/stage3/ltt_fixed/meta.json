@@ -1,0 +1,7 @@
+{
+ "script_sha256": "d169d919d920ecc35f37543679384473f1626b0bef64b78b2f63a189365604aa",
+ "cmd": "ltt_fixed.py --stage3",
+ "delta": 0.1,
+ "protocol_sha256": "206904b696d8626de103120f3044fc79a30abc9121203dc3dbeb0000baffe4ed",
+ "finished": "2026-12-12 05:06:31"
+}

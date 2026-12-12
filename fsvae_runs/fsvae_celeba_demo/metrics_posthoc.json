@@ -1,0 +1,17 @@
+{
+ "is_bs": 256,
+ "is_times": 10,
+ "run": "fsvae_celeba_demo",
+ "ckpt": "/mnt/ssd2/dzy/exp_paper/fsvae_runs/fsvae_celeba_demo/checkpoint/fsvae_celeba_demo/checkpoint.pth",
+ "ckpt_sha256": "8c60079232462bb44a0d43c27c660dfab13a93a7e3ad8510638f110680984406",
+ "seed": 12345,
+ "torch": "1.7.1+cu110",
+ "tf32_note": "torch 1.7.1 default (TF32 matmul on Ampere), same as training",
+ "script_sha256": "65af9c7451c3541f0dfa78111977a4575f6d7cf05dcb5cca4636829fe4f7bb7f",
+ "start": "2026-12-12 04:46:13",
+ "IS_mean": 3.6671691269009066,
+ "IS_std": 0.17584996858017493,
+ "AE_FD": 115.19077242700041,
+ "FID": 100.4236936252102,
+ "seconds": 136.4
+}

@@ -1,0 +1,10 @@
+{
+ "script_sha256": "c61167eb587ec41b215f8c5729c90e009dd00180d22cd856e0d485b6db5729bb",
+ "cmd": "ltt_supplement.py",
+ "delta": 0.1,
+ "protocol_sha256": "48f54a7445c5abd12e7fa7d0487e25865ab547bceaf044947cceb6d030be10f0",
+ "n_models": 24,
+ "torch": "2.5.1+cu124",
+ "numpy": "2.2.6",
+ "finished": "2026-12-11 13:49:55"
+}
