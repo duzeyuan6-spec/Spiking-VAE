@@ -128,4 +128,4 @@ cd ~/exp_paper && source env.sh && $PY exp_stage4/ablate.py > logs/stage4_ablate
 | 内容 | commit |
 |---|---|
 | 预登记 | e755a8a |
-| 消融脚本、结果、本报告 | 见下一次提交（在这一行之后补记） |
+| 消融脚本、结果、本报告 | a7de5de |
