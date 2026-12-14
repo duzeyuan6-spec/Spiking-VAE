@@ -1,0 +1,15 @@
+{
+ "script_sha256": "bf7d22c86b6ce56d19f19126c4e9f81fc222ac103215cd58cb306017001f76d9",
+ "cmd": "exp_stage4/ablate.py",
+ "addendum_sha256": "37f7ea4707c4efc830c9d42b9e4faea7d5cd1084b050a3dbac0576217a13f0c4",
+ "protocol_sha256": "206904b696d8626de103120f3044fc79a30abc9121203dc3dbeb0000baffe4ed",
+ "n_models": 25,
+ "n_rows": 2100,
+ "sanity_items": 2076,
+ "sanity_max_absdiff": 2.8843594179761567e-13,
+ "a2_crc_equals_ltt_all_models": true,
+ "torch": "2.5.1+cu124",
+ "numpy": "2.2.6",
+ "split_seed": 20261209,
+ "finished": "2026-12-14 15:15:06"
+}
